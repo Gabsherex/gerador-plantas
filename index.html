@@ -344,7 +344,7 @@ function checks(){
   if(r.tipo==='wc_pne'&&(lado<1.5-.005||Math.max(r.w,r.d)<1.7-.005))add('erro',`${nm}: sanitário acessível precisa de 1,50 × 1,70 m livres`,'NBR 9050');
   if(R.pd&&r.pd<R.pd-.005)add('erro',`${nm}: pé-direito ${br(r.pd)} m, mínimo ${br(R.pd)} m`,r.tipo==='comercio'?CO:'NBR 15575-1');
   let vent=0;const doors=[];
-  for(const e of edges(r)){const ext=!outside(r,e);for(const o of opsOn(r.lv,e)){if(DOOR.has(o.tipo))doors.push(o.w);if(o.r===r&&VENT.has(o.tipo)){if(ext)vent+=o.w*o.alt;else add('aviso',`${nm}: ${o.tipo.replace('_',' ')} na parede ${o.par} dá para outro cômodo e não conta para iluminação`)}}}
+  for(const e of edges(r)){const ext=!outside(r,e);for(const o of opsOn(r.lv,e)){if(DOOR.has(o.tipo))doors.push(o.w);if(o.r===r&&VENT.has(o.tipo)){if(ext)vent+=o.w*o.alt;else if(R.f)add('aviso',`${nm}: ${o.tipo.replace('_',' ')} na parede ${o.par} dá para outro cômodo e não conta para iluminação`)}}}
   if(R.f&&vent<r.area/R.f-.005)add('erro',`${nm}: aberturas ${br(vent)} m², precisa ${br(r.area/R.f)} m² (1/${R.f} do piso)`,CO);
   if(!doors.length&&r.tipo!=='varanda')add('aviso',`${nm}: sem porta ou vão de acesso`);
   else if(R.p&&doors.length&&Math.max(...doors)<R.p-.005)add('erro',`${nm}: porta de ${br(Math.max(...doors))} m, mínimo ${br(R.p)} m`,r.tipo==='wc_pne'?'NBR 9050':CO);
