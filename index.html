@@ -258,7 +258,7 @@ COORDENADAS (metros): origem (0,0) no canto esquerdo da frente do lote, olhando 
   {"nome": "Casa 2", "copiar_de": "Casa 1", "dx": 6.75, "dy": 0}
  ]
 }
-TIPOS DE CÔMODO: quarto, sala, cozinha, banheiro, wc_pne, area_servico, copa, circulacao, escada, deposito, escritorio, comercio, garagem, varanda.
+TIPOS DE CÔMODO: quarto, sala, cozinha, banheiro, wc_pne, area_servico, copa, circulacao, escada, deposito, escritorio, comercio, garagem, varanda, studio (kitnet: quarto, sala e cozinha americana num só ambiente).
 TIPOS DE ABERTURA: porta, porta_janela, porta_enrolar, vao, janela, vitrine.
 PAREDES: S = frente (lado da rua, menor y), N = fundos (maior y), O = esquerda (menor x), L = direita (maior x). "pos" = distância do canto de menor x (paredes S/N) ou menor y (paredes O/L) até o início da abertura. pos + larg ≤ comprimento da parede.
 
@@ -275,7 +275,7 @@ Depois que o usuário aplicar, ele vai te mandar a lista da aba Normas: corrija 
 const T=.15,LJ=.12,KEY='plantas3d.json',$=id=>document.getElementById(id);
 const br=(n,d=2)=>(+n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TY={quarto:{a:8,l:2.4,f:6,pd:2.5,p:.8,c:'#f4efe4'},sala:{a:10,l:2.4,f:6,pd:2.5,p:.8,c:'#f7f1e5'},cozinha:{a:4,l:1.8,f:6,pd:2.3,p:.8,c:'#e8eff1'},banheiro:{a:2,l:1.1,f:8,pd:2.3,p:.6,c:'#dfeaef'},wc_pne:{a:2.55,l:1.5,f:8,pd:2.3,p:.9,c:'#dfeaef'},area_servico:{a:2,l:1.2,f:8,pd:2.3,p:.7,c:'#e8eff1'},copa:{a:2,l:1.2,f:8,pd:2.5,p:.7,c:'#e8eff1'},circulacao:{l:.9,pd:2.3,c:'#f8f6f2'},escada:{l:.8,pd:2.3,c:'#f8f6f2'},deposito:{pd:2.3,p:.6,c:'#eeeae3'},escritorio:{a:6,l:2,f:6,pd:2.5,p:.7,c:'#f4efe4'},comercio:{a:10,l:3,f:6,pd:3,p:.8,c:'#f6ebe2'},garagem:{a:12.5,l:2.5,pd:2.3,c:'#eeeeee'},varanda:{l:.9,c:'#f1efe8'}};
+const TY={quarto:{a:8,l:2.4,f:6,pd:2.5,p:.8,c:'#f4efe4'},sala:{a:10,l:2.4,f:6,pd:2.5,p:.8,c:'#f7f1e5'},cozinha:{a:4,l:1.8,f:6,pd:2.3,p:.8,c:'#e8eff1'},banheiro:{a:2,l:1.1,f:8,pd:2.3,p:.6,c:'#dfeaef'},wc_pne:{a:2.55,l:1.5,f:8,pd:2.3,p:.9,c:'#dfeaef'},area_servico:{a:2,l:1.2,f:8,pd:2.3,p:.7,c:'#e8eff1'},copa:{a:2,l:1.2,f:8,pd:2.5,p:.7,c:'#e8eff1'},circulacao:{l:.9,pd:2.3,c:'#f8f6f2'},escada:{l:.8,pd:2.3,c:'#f8f6f2'},deposito:{pd:2.3,p:.6,c:'#eeeae3'},escritorio:{a:6,l:2,f:6,pd:2.5,p:.7,c:'#f4efe4'},comercio:{a:10,l:3,f:6,pd:3,p:.8,c:'#f6ebe2'},studio:{a:12,l:2.6,f:6,pd:2.5,p:.8,c:'#f4efe4'},garagem:{a:12.5,l:2.5,pd:2.3,c:'#eeeeee'},varanda:{l:.9,c:'#f1efe8'}};
 const OD={porta:{alt:2.1,pe:0},porta_janela:{alt:2.2,pe:0},porta_enrolar:{alt:2.6,pe:0},vao:{alt:2.1,pe:0},janela:{alt:1.2,pe:1},vitrine:{alt:2.2,pe:.4}};
 const VENT=new Set(['janela','porta_janela','porta_enrolar','vitrine']),DOOR=new Set(['porta','porta_janela','porta_enrolar','vao']);
 let P=null,M=null,lvSel=0,tabNow='planta';
@@ -370,7 +370,7 @@ function checks(){
    const lo=rs.find(r=>r.b===bi&&r.lv===lv[i]);if(lo&&Math.abs(lo.lv+lo.pd+LJ-l)>.02)add('aviso',`${b.nome}: nível ${br(l)} m diferente de ${br(lo.lv+lo.pd+LJ)} m (nível + pé-direito + laje)`)})});
  const U={};rs.forEach(r=>(U[r.un]??=new Set()).add(r.tipo));
  for(const[u,s]of Object.entries(U)){
-  if(s.has('quarto')||s.has('sala')){if(!s.has('banheiro'))add('erro',`${u}: moradia sem banheiro`);if(!s.has('cozinha'))add('erro',`${u}: moradia sem cozinha`)}
+  if(s.has('quarto')||s.has('sala')||s.has('studio')){if(!s.has('banheiro'))add('erro',`${u}: moradia sem banheiro`);if(!s.has('cozinha')&&!s.has('studio'))add('erro',`${u}: moradia sem cozinha`)}
   if(s.has('comercio')&&!s.has('wc_pne'))add(s.has('banheiro')?'aviso':'erro',`${u}: comércio sem sanitário acessível`,'NBR 9050');
  }
  const to=mt.proj/mt.lot,pe=mt.perm/mt.lot,ca=mt.built/mt.lot;
