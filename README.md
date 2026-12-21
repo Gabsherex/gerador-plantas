@@ -2,6 +2,8 @@
 
 Gera plantas de casas e prédios a partir de um JSON escrito por uma IA: planta de cada pavimento, modelo 3D com as etapas da obra, quadro de áreas, verificação de regras de construção brasileiras e exportação para o arquiteto ou engenheiro (PDF do estudo + pacote CAD em DXF).
 
+Também aceita móveis, carros e outros objetos (camas, sofás, cozinha, banheiro, piscina, churrasqueira, plantas, pessoas e mais), desenhados na planta, no 3D e no DXF. O botão "Móveis e objetos" na planta liga e desliga a exibição.
+
 **Site:** https://gabsherex.github.io/gerador-plantas/
 
 ## Como usar
